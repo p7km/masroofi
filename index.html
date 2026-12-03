@@ -1882,7 +1882,7 @@ async function aiSend(txt){ if(AI.busy||aiLockLeft()) return; const inp=document
   window.botClear=function(){ if(document.getElementById('botBox').classList.contains('ai')) return aiReset(true); return _clear.apply(this,arguments); };
 })();
 const AI_DONE_RE=/(شكرا|مشكور|يعطيك العافيه|انحلت|انحل|تم الحل|زبطت|ضبطت|اشتغلت|خلاص تمام|مع السلامه|باي|thanks|thank you)/;
-function aiReset(manual){ clearTimeout(AI.doneT); if(aiLockLeft()) return aiLockUI(); aiM().innerHTML=''; AI.hist=[]; AI.last=[]; AI.started=false; aiStart();
+function aiReset(manual){ clearTimeout(AI.doneT); if(aiLockLeft()) return aiLockUI(); aiLS('masroofi_ai_strikes',0); aiDots(); /* كل تكت جديد يبدأ بعداد تحذيرات صفر */ aiM().innerHTML=''; AI.hist=[]; AI.last=[]; AI.started=false; aiStart();
   if(!manual) aiMsg('🔄 بدأت محادثة جديدة. إذا عندك سؤال ثاني أنا موجود.'); }
 function aiDone(){ clearTimeout(AI.doneT); let n=5; const id='ad'+Date.now();
   const d=aiMsg(`✅ <b>تم حل المشكلة</b>. بقفل المحادثة وأبدأ من جديد خلال <b id="${id}n">${n}</b> ثواني.<div class="bt-acts"><button id="${id}">لا، كمّل المحادثة</button></div>`,'bot done');
